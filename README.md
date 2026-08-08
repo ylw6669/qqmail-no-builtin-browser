@@ -4,6 +4,8 @@
 
 适用于 QQ 邮箱 Android 版（`com.tencent.androidqqmail`，已在 7.1.7 上验证）。安装后在邮件正文里点击 http/https 链接时，不再启动 QQ 邮箱的内置浏览器（腾讯 XWeb 内核的 `WebViewExplorer`），而是直接交给系统默认浏览器；从浏览器返回即回到邮件正文。
 
+> 本模块已被 **LSPosed 官方模块仓库**收录：[Xposed-Modules-Repo/com.qqmail.extlink](https://github.com/Xposed-Modules-Repo/com.qqmail.extlink)，并展示于 [modules.lsposed.org](https://modules.lsposed.org/)。下载 APK 以官方仓库 Release 为准。
+
 ## 功能特点
 
 - 点链接直接进外部浏览器，内置浏览器窗口完全不出现
