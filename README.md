@@ -32,10 +32,6 @@
 4. 强制停止 QQ 邮箱后重新打开
 5. 打开邮件点链接即可；首次若弹"选择浏览器"，选一个并点"始终"
 
-## 附带模块：QQ邮箱禁用XWeb
-
-`modules/QQMailNoXWeb`：把 `XWebGrayManager.shouldUseXWebCore()` / `shouldInitXWebCore()` 恒置 false，让 QQ 邮箱不再使用腾讯 XWeb 内核，所有内置网页回退到系统 WebView。它只做内核回退（弱化），不会把链接外置，可与主模块叠加使用。
-
 ## 从源码构建
 
 不依赖 Gradle/Android Studio，用 JDK + Android build-tools 手动链构建：
@@ -65,8 +61,7 @@ python -X utf8 build/build_modules.py
 ## 目录结构
 
 ```
-modules/QQMailExternalLink/   主模块（QQ邮箱取消内置浏览器）
-modules/QQMailNoXWeb/         附带模块（禁用 XWeb 内核）
+modules/QQMailExternalLink/   模块源码（QQ邮箱取消内置浏览器）
 build/build_modules.py        构建脚本
 ```
 

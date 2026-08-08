@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Manual lightweight build for the LSPosed modules (no Gradle needed).
+"""Manual lightweight build for the LSPosed module (no Gradle needed).
 
 Requirements:
   - JDK (javac/java/keytool) in PATH
@@ -134,7 +134,6 @@ def main():
              "-storepass", KS_PASS, "-keypass", KS_PASS,
              "-dname", "CN=QQMail Module, O=Local, C=CN"])
     build_module(MODULES / "QQMailExternalLink", "QQMail-DisableBuiltinBrowser-v1.2.apk")
-    build_module(MODULES / "QQMailNoXWeb", "QQMail-NoXWeb-C-v1.0.apk")
     print("\nALL DONE")
 
 
