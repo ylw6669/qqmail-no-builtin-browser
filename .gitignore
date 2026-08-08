@@ -1,0 +1,13 @@
+# build outputs
+modules/*/build/
+dist/
+
+# local toolchain / secrets (see README "从源码构建")
+sdk/
+XposedBridgeApi-82.jar
+*.keystore
+
+# misc
+*.log
+.idea/
+.gradle/

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QQ邮箱取消内置浏览器</string>
+    <string name="module_description">拦截内置浏览器，邮件正文里的链接直接用外部默认浏览器打开。</string>
+
+    <string-array name="xposed_scope">
+        <item>com.tencent.androidqqmail</item>
+    </string-array>
+
+    <string name="help_text"><![CDATA[
+QQ邮箱取消内置浏览器（LSPosed 模块）\n
+================================\n\n
+作用：拦截内置浏览器，邮件正文里的链接直接用外部默认浏览器打开。内置浏览器（XWeb）窗口不会弹出；从浏览器返回即回到邮件正文。\n\n
+三层拦截点：\n
+0. ContextWrapper/Activity.startActivity —— 启动内置浏览器的 Intent 在发出前被劫持，外链就地改发外部浏览器；\n
+1. BaseWebViewClient.shouldSafeOverrideUrlLoading —— 内置浏览器内点外链同样外置，并关闭内置窗口；\n
+2. WebViewExplorer.initDataSource —— 兜底双保险。\n\n
+外置派发复刻 QQ 自家 openBrowser()：优先用它记住的默认浏览器，没有记忆时弹系统选择器。\n\n
+不碰的内容：tel:/mailto:/intent: 等特殊协议；mail.qq.com、exmail.qq.com 等 QQ 邮箱自家功能页；登录流程；腾讯文档等专用预览页。\n\n
+使用方法：\n
+1. 安装本模块（无需打开）；\n
+2. 在 LSPosed 中启用本模块，勾选作用域“QQ邮箱”；\n
+3. 强制停止 QQ 邮箱后重新打开（或重启手机）；\n
+4. 打开邮件点链接应直接进外部浏览器；首次若弹选择器，选浏览器并“始终”。\n\n
+排错：LSPosed 日志过滤 QMExtLink，可看到 layer-0/1/2 命中记录。\n如需把腾讯文档/卡片等专用预览页也外置，改源码 MainHook.HOOK_ALL_EXPLORERS=true 重编。
+    ]]></string>
+</resources>
